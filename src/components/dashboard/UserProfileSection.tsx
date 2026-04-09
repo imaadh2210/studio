@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -71,7 +70,7 @@ export function UserProfileSection() {
             >
               <div className="flex items-center gap-3 relative z-10">
                 <Avatar className="h-10 w-10 border-2 border-primary/20">
-                  <AvatarImage src={user.avatar} />
+                  <AvatarImage src={user.avatar} data-ai-hint={user.imageHint} />
                   <AvatarFallback className="font-bold">{user.name[0]}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
@@ -122,7 +121,7 @@ export function UserProfileSection() {
                <div className="flex flex-col items-center text-center gap-4">
                   <div className="relative">
                     <Avatar className="h-28 w-28 ring-4 ring-primary/20 ring-offset-4 ring-offset-background/20">
-                      <AvatarImage src={selectedUser.avatar} />
+                      <AvatarImage src={selectedUser.avatar} data-ai-hint={selectedUser.imageHint} />
                       <AvatarFallback className="text-3xl font-black">{selectedUser.name[0]}</AvatarFallback>
                     </Avatar>
                     <div className={cn(

@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -9,8 +8,11 @@ import { MonitoringRules } from '@/components/dashboard/MonitoringRules';
 import { ResolutionLog } from '@/components/dashboard/ResolutionLog';
 import { Shield, Zap, Bell, Search, Settings, HelpCircle, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Dashboard() {
+  const analystAvatar = PlaceHolderImages.find(img => img.id === 'analyst-avatar');
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-body selection:bg-primary selection:text-white">
       {/* Navigation Header */}
@@ -63,12 +65,12 @@ export default function Dashboard() {
                <div className="absolute -inset-1 bg-primary rounded-full blur-sm opacity-20 group-hover:opacity-40 transition-opacity"></div>
                <div className="relative h-full w-full rounded-full bg-sidebar-accent border-2 border-primary/40 flex items-center justify-center overflow-hidden">
                  <Image 
-                   src="https://picsum.photos/seed/analyst/200/200" 
-                   alt="Avatar" 
+                   src={analystAvatar?.imageUrl || ''} 
+                   alt={analystAvatar?.description || 'Avatar'} 
                    width={48} 
                    height={48} 
                    className="h-full w-full object-cover"
-                   data-ai-hint="analyst person"
+                   data-ai-hint={analystAvatar?.imageHint || 'analyst person'}
                  />
                </div>
              </div>

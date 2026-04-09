@@ -1,3 +1,4 @@
+import { PlaceHolderImages } from './placeholder-images';
 
 export type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
 
@@ -15,6 +16,7 @@ export interface UserProfile {
   id: string;
   name: string;
   avatar: string;
+  imageHint: string;
   anomalyScore: number;
   typicalBehavior: string;
   anomalousBehavior: string;
@@ -32,6 +34,8 @@ export interface MonitoringRule {
   threshold?: number;
   enabled: boolean;
 }
+
+const getPlaceholder = (id: string) => PlaceHolderImages.find(img => img.id === id);
 
 export const MOCK_ALERTS: Alert[] = [
   {
@@ -76,7 +80,8 @@ export const MOCK_USERS: UserProfile[] = [
   {
     id: 'USR-101',
     name: 'Alex Rivers',
-    avatar: 'https://picsum.photos/seed/alex/200/200',
+    avatar: getPlaceholder('user-alex')?.imageUrl || '',
+    imageHint: getPlaceholder('user-alex')?.imageHint || 'man profile',
     anomalyScore: 89,
     typicalBehavior: 'Occasional posting during US business hours (9 AM - 5 PM EST), primarily technical content and software engineering updates.',
     anomalousBehavior: 'Midnight activity (3 AM EST), multiple failed login attempts from Russia, accessing sensitive DM history and attempting to export account data.',
@@ -94,7 +99,8 @@ export const MOCK_USERS: UserProfile[] = [
   {
     id: 'USR-102',
     name: 'Sarah Chen',
-    avatar: 'https://picsum.photos/seed/sarah/200/200',
+    avatar: getPlaceholder('user-sarah')?.imageUrl || '',
+    imageHint: getPlaceholder('user-sarah')?.imageHint || 'woman profile',
     anomalyScore: 72,
     typicalBehavior: 'Daily updates on photography, travel, and lifestyle content. Consistent engagement with a core group of 50 followers.',
     anomalousBehavior: 'Deleted 400 photos in one hour, posting repetitive cryptocurrency scam links across multiple threads, and tagging unknown accounts.',
@@ -112,7 +118,8 @@ export const MOCK_USERS: UserProfile[] = [
   {
     id: 'USR-103',
     name: 'David Miller',
-    avatar: 'https://picsum.photos/seed/david/200/200',
+    avatar: getPlaceholder('user-david')?.imageUrl || '',
+    imageHint: getPlaceholder('user-david')?.imageHint || 'man professional',
     anomalyScore: 12,
     typicalBehavior: 'Lurker, rarely posts, mostly consumes tech news and follows academic accounts.',
     anomalousBehavior: 'None detected. Behavior remains consistent with established baseline established over 2 years.',
