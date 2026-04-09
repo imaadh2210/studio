@@ -40,7 +40,7 @@ export const MOCK_ALERTS: Alert[] = [
     networks: ['Twitter', 'LinkedIn'],
     description: 'Login from unusual geolocation (St. Petersburg, RU) followed by password change request and sensitive DM exports.',
     severity: 'CRITICAL',
-    timestamp: new Date(Date.now() - 1000 * 60 * 5).toISOString(),
+    timestamp: '2024-05-20T10:00:00Z',
     status: 'PENDING'
   },
   {
@@ -49,7 +49,7 @@ export const MOCK_ALERTS: Alert[] = [
     networks: ['Facebook'],
     description: 'Mass deletion of posts older than 2 years and sudden shift in political rhetoric with high-frequency outbound links.',
     severity: 'HIGH',
-    timestamp: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
+    timestamp: '2024-05-20T09:45:00Z',
     status: 'PENDING'
   },
   {
@@ -58,7 +58,7 @@ export const MOCK_ALERTS: Alert[] = [
     networks: ['Instagram'],
     description: 'Bot-like behavior detected: 500 likes in 10 minutes from diverse global IPs and automated comment spam.',
     severity: 'MEDIUM',
-    timestamp: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
+    timestamp: '2024-05-20T09:15:00Z',
     status: 'PENDING'
   },
   {
@@ -67,7 +67,7 @@ export const MOCK_ALERTS: Alert[] = [
     networks: ['Twitter'],
     description: 'Account recovery attempt from a blacklisted ISP in a restricted jurisdiction.',
     severity: 'HIGH',
-    timestamp: new Date(Date.now() - 1000 * 3600).toISOString(),
+    timestamp: '2024-05-20T08:50:00Z',
     status: 'PENDING'
   }
 ];

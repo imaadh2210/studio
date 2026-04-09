@@ -24,6 +24,11 @@ export function AlertFeed() {
   const [alerts, setAlerts] = useState<Alert[]>(MOCK_ALERTS);
   const [summaries, setSummaries] = useState<Record<string, string>>({});
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const fetchSummaries = async () => {
     setIsRefreshing(true);
@@ -84,7 +89,7 @@ export function AlertFeed() {
                   <SeverityBadge severity={alert.severity} />
                   <span className="text-[9px] text-muted-foreground flex items-center gap-1 uppercase tracking-widest font-black">
                     <Clock className="h-3 w-3" />
-                    {new Date(alert.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                    {mounted ? new Date(alert.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
                   </span>
                 </div>
                 

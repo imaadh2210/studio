@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { RESOLUTION_LOG } from '@/lib/mock-data';
@@ -12,6 +12,12 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 export function ResolutionLog() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <Card className="border-border/50 bg-card/20 backdrop-blur-xl overflow-hidden">
       <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-border/30 pb-6">
@@ -52,7 +58,7 @@ export function ResolutionLog() {
                 <TableCell className="pl-6 py-4">
                   <div className="space-y-1">
                     <p className="text-[11px] font-bold text-white/90">
-                      {new Date(log.timestamp).toLocaleDateString()}
+                      {mounted ? new Date(log.timestamp).toLocaleDateString() : '---'}
                     </p>
                     <p className="text-[10px] font-black text-primary tracking-tighter">{log.alertId}</p>
                   </div>
