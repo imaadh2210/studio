@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "analyst-avatar",
+      "description": "Security Analyst Avatar",
+      "imageUrl": "https://picsum.photos/seed/analyst/200/200",
+      "imageHint": "analyst person"
+    },
+    {
+      "id": "user-alex",
+      "description": "Alex Rivers Profile",
+      "imageUrl": "https://picsum.photos/seed/alex/200/200",
+      "imageHint": "man profile"
+    },
+    {
+      "id": "user-sarah",
+      "description": "Sarah Chen Profile",
+      "imageUrl": "https://picsum.photos/seed/sarah/200/200",
+      "imageHint": "woman profile"
+    },
+    {
+      "id": "user-david",
+      "description": "David Miller Profile",
+      "imageUrl": "https://picsum.photos/seed/david/200/200",
+      "imageHint": "man professional"
+    },
+    {
+      "id": "threat-map",
+      "description": "Global Threat Map Visualization",
+      "imageUrl": "https://picsum.photos/seed/map/800/400",
+      "imageHint": "world map"
+    }
+  ]
 }

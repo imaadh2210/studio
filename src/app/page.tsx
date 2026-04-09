@@ -2,11 +2,12 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { AlertFeed } from '@/components/dashboard/AlertFeed';
 import { UserProfileSection } from '@/components/dashboard/UserProfileSection';
 import { MonitoringRules } from '@/components/dashboard/MonitoringRules';
 import { ResolutionLog } from '@/components/dashboard/ResolutionLog';
-import { Shield, Zap, Bell, Search, Settings, HelpCircle, User, Activity, LayoutDashboard, Database, Sliders } from 'lucide-react';
+import { Shield, Zap, Bell, Search, Settings, HelpCircle, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function Dashboard() {
@@ -61,7 +62,14 @@ export default function Dashboard() {
              <div className="relative h-12 w-12">
                <div className="absolute -inset-1 bg-primary rounded-full blur-sm opacity-20 group-hover:opacity-40 transition-opacity"></div>
                <div className="relative h-full w-full rounded-full bg-sidebar-accent border-2 border-primary/40 flex items-center justify-center overflow-hidden">
-                 <img src="https://picsum.photos/seed/analyst/200/200" alt="Avatar" className="h-full w-full object-cover" />
+                 <Image 
+                   src="https://picsum.photos/seed/analyst/200/200" 
+                   alt="Avatar" 
+                   width={48} 
+                   height={48} 
+                   className="h-full w-full object-cover"
+                   data-ai-hint="analyst person"
+                 />
                </div>
              </div>
           </div>
